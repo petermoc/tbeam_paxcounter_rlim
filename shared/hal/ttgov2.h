@@ -41,4 +41,10 @@
 // ********************************************************************************************
 #define LORA_IO2  LMIC_UNUSED_PIN
 
+
+#define HAS_WIFI 1
+#define HAS_BLE  1
+#define WIFI_SNIFFER 1
+
+
 #endif

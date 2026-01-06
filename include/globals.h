@@ -113,4 +113,15 @@ typedef struct {
 
 extern char clientId[20]; // unique clientID
 
+#pragma once
+#include <stdint.h>
+
+extern const int8_t rssi_levels[];
+extern const uint8_t rssi_levels_count;
+extern uint8_t rssi_index;
+
+void cycle_rssi_limit(void);
+void rssi_apply(void);
+void rssi_init_index_from_cfg(void);
+
 #endif

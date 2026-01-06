@@ -2,6 +2,7 @@
 
 #include "globals.h"
 #include "configmanager.h"
+#include "rssi_limit.h"
 
 // namespace for device runtime preferences
 #define DEVCONFIG "paxcntcfg"
@@ -133,6 +134,7 @@ void loadConfig(void) {
   default: // device configuration version matches current firmware version
     break; // nothing to do here
   }
+  rssi_init_index_from_cfg();
 }
 
 // helper function to convert strings into lower case

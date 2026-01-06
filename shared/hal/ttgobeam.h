@@ -17,7 +17,8 @@
 
 #define HAS_LORA 1       // comment out if device shall not send data via LoRa
 #define CFG_sx1276_radio 1 // HPD13A LoRa SoC
-#define HAS_BUTTON GPIO_NUM_39 // on board button (next to reset)
+//#define HAS_BUTTON GPIO_NUM_39 // on board button (next to reset)
+#define HAS_BUTTON GPIO_NUM_38 // on board button (next to reset)
 #define BAT_MEASURE_ADC ADC1_GPIO35_CHANNEL // battery probe GPIO pin -> ADC1_CHANNEL_7
 #define BAT_VOLTAGE_DIVIDER 2 // voltage divider 100k/100k on board
 
@@ -40,5 +41,9 @@
 //#define MY_DISPLAY_FLIP  1 // use if display is rotated
 
 //#define DISABLE_BROWNOUT 1 // comment out if you want to keep brownout feature
+
+#define HAS_LORA 0
+#define BUTTON_PULLUP 1
+#define BUTTON_ACTIVEHIGH 0
 
 #endif

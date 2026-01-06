@@ -9,7 +9,7 @@
 
 // Hardware related definitions for TTGOv1 board
 
-#define HAS_LORA 1       // comment out if device shall not send data via LoRa
+#define HAS_LORA 0       // comment out if device shall not send data via LoRa
 #define CFG_sx1276_radio 1
 
 #define HAS_DISPLAY 1 // OLED-Display on board
@@ -38,5 +38,9 @@
 // additional definitions for LMIC
 #define LORA_IO1  (33)
 #define LORA_IO2  (32)  // ref.:  https://www.thethingsnetwork.org/forum/t/big-esp32-sx127x-topic-part-3/18436
+
+#define HAS_WIFI 1
+#define HAS_BLE  1
+#define WIFI_SNIFFER 1
 
 #endif

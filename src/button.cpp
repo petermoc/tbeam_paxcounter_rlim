@@ -2,6 +2,9 @@
 
 #include "globals.h"
 #include "button.h"
+#include "rssi_limit.h"
+
+void singleClick();
 
 
 OneButton button(HAS_BUTTON, !BUTTON_ACTIVEHIGH, !!BUTTON_PULLUP);
@@ -9,14 +12,7 @@ TaskHandle_t buttonLoopTask;
 
 void IRAM_ATTR readButton(void) { button.tick(); }
 
-void singleClick(void) {
-#ifdef HAS_DISPLAY
-  dp_refresh(true); // switch to next display page
-#endif
-#ifdef HAS_MATRIX_DISPLAY
-  refreshTheMatrixDisplay(true); // switch to next display page
-#endif
-}
+
 
 void longPressStart(void) {
   payload.reset();
@@ -44,8 +40,19 @@ void button_init(void) {
   button.setPressMs(1000);
   button.attachClick(singleClick);
   button.attachLongPressStart(longPressStart);
+  rssi_init_index_from_cfg();
 
   attachInterrupt(digitalPinToInterrupt(HAS_BUTTON), readButton, CHANGE);
 };
+
+void singleClick(void) {
+  ESP_LOGI(TAG, "BUTTON: single click");
+
+  cycle_rssi_limit();
+}
+
+void button_loop() {
+  button.tick();
+}
 
 #endif
